@@ -519,35 +519,57 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
  /* 화면에 있을 때만 돌리기 */
  function whenVisible(el,amount,on,off){if(!('IntersectionObserver' in window)){on();return;}
   new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?on():off&&off();});},{threshold:amount}).observe(el);}
- /* 2. 별 반짝임·별똥별 (Shooting Stars 실측) */
+ /* 2. 별 반짝임·별똥별 — 프레이머 Stellar Background 미리보기 화면을 찍어 잰 값(코드는 보지 않음, 머리 주석 참고) */
  function stars(host){
   var cv=d.createElement('canvas');cv.className='fx-stars';cv.setAttribute('aria-hidden','true');host.insertBefore(cv,host.firstChild);
-  var ctx=cv.getContext('2d'),S=[],M=[],W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),raf=0,last=0,next=0,run=false,clock=0;
-  /* Night Sky Particles 값: 별 80개/1200×800 · 크기 .5~1.5px · 밝기 .85 · 반짝임 2초(1→.3→1) · 색 흰색·연파랑,
-     별똥별 빈도 .5/초(2~6초에 하나) · 속도 .25%/16ms · 꼬리 12% · 색 #FFF7C2 · 밝기 .7 · 굵기 2 · 머리 반지름 2.5 */
-  var DENS=80/(1200*800),MIN=.5,MAX=1.5,LIGHT=.85,TW=2000,FREQ=.5,SPEED=.25,TRAIL=12,MOP=.7,LIFE=40,COL=['255,255,255','181,207,255'],MC='255,247,194';
-  /* 가장자리가 살짝 흐려지는 점 그림(색마다 한 번만 만듦) */
-  var dots=COL.map(function(c){var k=d.createElement('canvas');k.width=k.height=32;var x=k.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
-   g.addColorStop(0,'rgba('+c+',1)');g.addColorStop(.45,'rgba('+c+',.95)');g.addColorStop(.75,'rgba('+c+',.3)');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.fillRect(0,0,32,32);return k;});
+  var ctx=cv.getContext('2d'),S=[],M=[],W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),raf=0,last=0,next=0,run=false,clock=0,PI2=Math.PI*2;
   function rnd(a,b){return Math.random()*(b-a)+a;}
-  function init(){W=host.clientWidth;H=host.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);S=[];
-   var n=Math.max(24,Math.round(DENS*W*H));for(var i=0;i<n;i++)S.push({x:rnd(0,100),y:rnd(0,100),size:rnd(MIN,MAX),c:Math.floor(rnd(0,COL.length)),depth:rnd(.2,1),ph:rnd(0,TW)});}
-  function shoot(){M.push({x:rnd(0,100),y:rnd(0,30),ang:rnd(Math.PI*.7,Math.PI*.95),t0:clock});}
+  function sprite(r,fn){var k=d.createElement('canvas');k.width=k.height=Math.ceil(r*2*dpr);var x=k.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);fn(x,r);return k;}
+  /* 큰 별 그림: 옅은 빛무리(반지름 12px) + 가는 가로세로 빛줄기(한쪽 16px, 굵기 .5px) — 큰 별 기준, 중간 별은 줄여서 씀 */
+  var FL=sprite(16,function(x,r){var g=x.createRadialGradient(r,r,0,r,r,12);
+    [[0,.4],[.083,.33],[.167,.28],[.25,.21],[.375,.16],[.54,.095],[.75,.02],[1,0]].forEach(function(q){g.addColorStop(q[0],'rgba(255,255,255,'+q[1]+')');});
+    x.fillStyle=g;x.fillRect(0,0,r*2,r*2);
+    [0,1].forEach(function(v){var l=v?x.createLinearGradient(r,0,r,r*2):x.createLinearGradient(0,r,r*2,r);
+     l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.12,'rgba(255,255,255,.1)');l.addColorStop(.5,'rgba(255,255,255,.5)');l.addColorStop(.88,'rgba(255,255,255,.1)');l.addColorStop(1,'rgba(255,255,255,0)');
+     x.fillStyle=l;if(v)x.fillRect(r-.25,0,.5,r*2);else x.fillRect(0,r-.25,r*2,.5);});}),
+   /* 중간 별 그림: 줄여 쓰므로 빛줄기를 굵게(.9px) 그려 둠 → 줄인 뒤 .4~.6px */
+   FM=sprite(16,function(x,r){var g=x.createRadialGradient(r,r,0,r,r,8);
+    [[0,.3],[.2,.18],[.45,.07],[.75,.015],[1,0]].forEach(function(q){g.addColorStop(q[0],'rgba(255,255,255,'+q[1]+')');});
+    x.fillStyle=g;x.fillRect(0,0,r*2,r*2);
+    [0,1].forEach(function(v){var l=v?x.createLinearGradient(r,0,r,r*2):x.createLinearGradient(0,r,r*2,r);
+     l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.15,'rgba(255,255,255,.08)');l.addColorStop(.5,'rgba(255,255,255,.45)');l.addColorStop(.85,'rgba(255,255,255,.08)');l.addColorStop(1,'rgba(255,255,255,0)');
+     x.fillStyle=l;if(v)x.fillRect(r-.45,0,.9,r*2);else x.fillRect(0,r-.45,r*2,.9);});}),
+   DOT=sprite(4,function(x,r){var g=x.createRadialGradient(r,r,0,r,r,r);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,1)');g.addColorStop(.42,'rgba(255,255,255,.35)');g.addColorStop(.6,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g;x.fillRect(0,0,r*2,r*2);});
+  /* 별 하나: 큰 별 6% · 십자 별 12%(빛줄기 7~12px) · 점 82%, 제각각 천천히 떠다니고(0~0.5px/초) 30~90초 살다 사라지면 딴 자리에 새로 생김 */
+  function mk(x,y,born){var t=Math.random(),k=t<.06?2:t<.18?1:0,an=rnd(0,PI2),sp=rnd(0,.5)/1000;
+   return {x:x,y:y,k:k,s:k===2?rnd(.9,1):rnd(.45,.75),rc:k===2?rnd(1,1.3):k?rnd(.55,.8):rnd(.45,.85),pk:k?rnd(.85,1):rnd(.25,.9),
+    vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,born:born,life:rnd(30000,90000),fast:k<2&&Math.random()<.4,
+    p1:rnd(2500,4500),p2:rnd(700,1100),p3:rnd(350,550),a:k===2?rnd(.1,.3):rnd(.3,.65),f1:rnd(0,PI2),f2:rnd(0,PI2)};}
+  function init(){W=host.clientWidth;H=host.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);S=[];M=[];
+   var n=Math.round(Math.min(1000,315*W*H/Math.max(1,innerWidth*innerHeight)));
+   for(var i=0;i<n;i++){var s=mk(rnd(0,W),rnd(0,H),0);s.born=clock-rnd(3000,s.life-2000);S.push(s);}}
+  /* 별똥별: 오른쪽 아래 43~47도 · 초당 110~200px · 굵기 1px · 꼬리 170~250px(머리 쪽으로 제곱으로 밝아짐) · 4.5~6.5초 살며 0.8초 나타나고 1초 사라짐 · 3~8초에 하나 */
+  function shoot(){var sp=rnd(.11,.2),an=rnd(43,47)*Math.PI/180;M.push({x:rnd(-.05,.6)*W,y:rnd(-.05,.5)*H,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,ux:Math.cos(an),uy:Math.sin(an),len:rnd(170,250),life:rnd(4500,6500),t0:clock});}
   function frame(t){if(!run){raf=0;return;}var dt=last?Math.min(64,t-last):16;last=t;clock+=dt;ctx.clearRect(0,0,W,H);
-   var sy=window.pageYOffset||0,ez=Math.min(1,Math.abs(sy)/1000);
-   for(var i=0;i<S.length;i++){var s=S[i],u=((clock+s.ph)%TW)/TW,op=u<.5?1-1.4*u:.3+1.4*(u-.5),
-     r=s.size+(.5*Math.sin(clock/2000+i))*.25*s.size,yy=((s.y+sy*(1-s.depth)*.03*ez)%100+100)%100,R=r*1.35;
-    ctx.globalAlpha=LIGHT*op;ctx.drawImage(dots[s.c],s.x/100*W-R,yy/100*H-R,R*2,R*2);}
+   for(var i=0;i<S.length;i++){var s=S[i],age=clock-s.born;
+    if(age>s.life){S[i]=s=mk(rnd(0,W),rnd(0,H),clock);age=0;}
+    s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.x<-14)s.x+=W+28;else if(s.x>W+14)s.x-=W+28;if(s.y<-14)s.y+=H+28;else if(s.y>H+14)s.y-=H+28;
+    /* 반짝임 두 가지: 느린 숨쉬기(2.5~4.5초) · 빠른 깜빡임(0.7~1.1초와 0.35~0.55초 두 물결을 섞어 불규칙하게) */
+    var tw=s.fast?Math.max(.25,Math.min(1,.62+.38*(.65*Math.sin(PI2*clock/s.p2+s.f1)+.35*Math.sin(PI2*clock/s.p3+s.f2)))):1-s.a*(.5+.5*Math.sin(PI2*clock/s.p1+s.f1)),
+     al=s.pk*tw*Math.min(1,age/3000,(s.life-age)/2000);if(al<.01)continue;ctx.globalAlpha=al;
+    if(s.k){var R=16*s.s;ctx.drawImage(s.k===2?FL:FM,s.x-R,s.y-R,R*2,R*2);ctx.globalAlpha=Math.min(1,al*1.25);}
+    var r=s.rc*3.2;ctx.drawImage(DOT,s.x-r,s.y-r,r*2,r*2);}
    ctx.globalAlpha=1;
-   if(!next)next=clock+1500;if(clock>next){shoot();next=clock+rnd(1000/FREQ,3000/FREQ);}
-   M=M.filter(function(m){var k=(clock-m.t0)/16,px=m.x+Math.cos(m.ang)*SPEED*k,py=m.y+Math.sin(m.ang)*SPEED*k;
-    var q=SPEED*k/LIFE;if(q>=1||px<-10||px>110||py<-10||py>110)return false;var al=MOP*(q<.12?q/.12:q>.55?(1-q)/.45:1);
-    var x=px/100*W,y=py/100*H,tx=(px-Math.cos(m.ang)*TRAIL)/100*W,ty=(py-Math.sin(m.ang)*TRAIL)/100*H,g=ctx.createLinearGradient(x,y,tx,ty);
-    g.addColorStop(0,'rgba('+MC+','+al.toFixed(3)+')');g.addColorStop(1,'rgba('+MC+',0)');
-    ctx.beginPath();ctx.strokeStyle=g;ctx.lineWidth=2;ctx.lineCap='round';ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke();
-    ctx.beginPath();ctx.fillStyle='rgba('+MC+','+al.toFixed(3)+')';ctx.arc(x,y,2.5,0,6.2832);ctx.fill();return true;});
+   if(!next)next=clock+rnd(2000,6000);if(clock>next&&!M.length){shoot();next=clock+rnd(3000,8000);}
+   M=M.filter(function(m){var a=clock-m.t0;if(a>m.life)return false;var x=m.x+m.vx*a,y=m.y+m.vy*a;if(x-m.len*m.ux>W||y-m.len*m.uy>H)return false;
+    var al=Math.min(1,a/800,(m.life-a)/1000),tx=x-m.ux*m.len,ty=y-m.uy*m.len,g=ctx.createLinearGradient(tx,ty,x,y);
+    for(var j=0;j<=4;j++){var f=j/4;g.addColorStop(f,'rgba(255,255,255,'+(al*f*f).toFixed(3)+')');}
+    ctx.beginPath();ctx.strokeStyle=g;ctx.lineWidth=1;ctx.lineCap='round';ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();
+    ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+al.toFixed(3)+')';ctx.arc(x,y,.8,0,PI2);ctx.fill();return true;});
    raf=requestAnimationFrame(frame);}
-  init();var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(init,150);});
+  init();var rt=0,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw&&Math.abs(host.clientHeight-H)<80)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(init,150);});
   whenVisible(host,0,function(){run=true;last=0;if(!raf)raf=requestAnimationFrame(frame);},function(){run=false;});
  }
  /* 3. 마우스 금가루 (Sparkle Cursor 실측) — 손가락 터치 기기는 빼고 */
