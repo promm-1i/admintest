@@ -529,14 +529,13 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
    requestAnimationFrame(f);}
   whenVisible(el,.6,run);
  }
- /* 7. 고정된 첫 화면 위로 사진 카드 (11-29 스크롤 효과 ②) */
+ /* 7. 고정된 큰 제목 위로 사진 카드 (11-29 스크롤 효과 ②) */
  function pin(w){
-  var hero=w.querySelector('.hero'),tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),raf=0;if(!hero||!tr)return;
-  function fit(){hero.style.top=Math.min(0,innerHeight-hero.offsetHeight)+'px';}
+  var tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),raf=0;if(!tr)return;
   function upd(){raf=0;var vh=innerHeight,t=tr.getBoundingClientRect().top;
    cards.forEach(function(c){var p=Math.max(0,Math.min(1,(vh-(t+c.offsetTop))/(vh*.55)));c.style.setProperty('--p',p.toFixed(3));});}
   function req(){if(!raf)raf=requestAnimationFrame(upd);}
-  fit();upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){fit();req();});
+  upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
  }
  /* 8. 아치 사진 (11-29 스크롤 효과 ③) */
  function arch(a){
@@ -548,7 +547,7 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
  }
  $$('.hist').forEach(timeline);
  if(reduce)return;
- if(fx==='s2')$$('.hero.sub h1,.row h3').forEach(function(el){if(!el.children.length&&/^[\x20-\x7E]+$/.test(el.textContent))scramble(el,el.closest('.ap')?400:0);});
+ if(fx==='s2')$$('.hero.sub h1,.pin-t h1,.row h3').forEach(function(el){if(!el.children.length&&/^[\x20-\x7E]+$/.test(el.textContent))scramble(el,el.closest('.ap')?400:0);});
  $$('.pin').forEach(pin);
  $$('.ab-arch').forEach(arch);
  $$('[data-stars]').forEach(stars);
