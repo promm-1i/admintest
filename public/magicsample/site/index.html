@@ -395,8 +395,39 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
   measure();upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){measure();req();});
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){measure();req();});
  }
+ /* 6. 큰 제목 글자 섞임 (11-29 그루잠 참고 ①) — 왼쪽에서 오른쪽으로, 한 번만 */
+ function scramble(el){
+  var txt=el.textContent,n=txt.length,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',STEP=55,HOLD=165,TICK=45,ran=false;
+  function run(){if(ran)return;ran=true;el.setAttribute('aria-label',txt);var t0=performance.now(),last=-1;
+   function f(){var e=performance.now()-t0,k=Math.floor(e/TICK);
+    if(e>=(n-1)*STEP+HOLD){el.textContent=txt;el.removeAttribute('aria-label');return;}
+    if(k!==last){last=k;var s='';for(var i=0;i<n;i++){var a=i*STEP,c=txt.charAt(i);s+=(c===' '||e<a||e>=a+HOLD)?c:CH.charAt(Math.floor(Math.random()*CH.length));}el.textContent=s;}
+    requestAnimationFrame(f);}
+   requestAnimationFrame(f);}
+  whenVisible(el,.6,run);
+ }
+ /* 7. 고정된 첫 화면 위로 사진 카드 (11-29 그루잠 참고 ②) */
+ function pin(w){
+  var hero=w.querySelector('.hero'),tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),raf=0;if(!hero||!tr)return;
+  function fit(){hero.style.top=Math.min(0,innerHeight-hero.offsetHeight)+'px';}
+  function upd(){raf=0;var vh=innerHeight,t=tr.getBoundingClientRect().top;
+   cards.forEach(function(c){var p=Math.max(0,Math.min(1,(vh-(t+c.offsetTop))/(vh*.55)));c.style.setProperty('--p',p.toFixed(3));});}
+  function req(){if(!raf)raf=requestAnimationFrame(upd);}
+  fit();upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){fit();req();});
+ }
+ /* 8. 아치 사진 (11-29 그루잠 참고 ③) */
+ function arch(a){
+  var raf=0;
+  function upd(){raf=0;var vh=innerHeight,p=Math.max(0,Math.min(1,(vh-a.getBoundingClientRect().bottom+a.offsetHeight)/(vh*.8)));
+   a.style.setProperty('--as',(.78+.22*p).toFixed(4));a.style.setProperty('--is',(1.45-.45*p).toFixed(4));}
+  function req(){if(!raf)raf=requestAnimationFrame(upd);}
+  upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+ }
  $$('.hist').forEach(timeline);
  if(reduce)return;
+ if(fx==='s2')$$('.hero.sub h1,.row h3').forEach(function(el){if(!el.children.length&&/^[\x20-\x7E]+$/.test(el.textContent))scramble(el);});
+ $$('.pin').forEach(pin);
+ $$('.ab-arch').forEach(arch);
  $$('[data-stars]').forEach(stars);
  if(matchMedia('(hover: hover) and (pointer: fine)').matches){var sp=$$('[data-sparkle]');if(sp.length)sparkle(sp);}
  $$('[data-shimmer]').forEach(function(el){shimmer(el);});
