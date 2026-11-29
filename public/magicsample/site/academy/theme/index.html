@@ -485,9 +485,10 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){measure();req();});
  }
  /* 6. 큰 제목 글자 섞임 (11-29 스크롤 효과 ①) — 왼쪽에서 오른쪽으로, 한 번만 */
- function scramble(el){
+ function scramble(el,wait){
   var txt=el.textContent,n=txt.length,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',STEP=55,HOLD=165,TICK=45,ran=false;
-  function run(){if(ran)return;ran=true;el.setAttribute('aria-label',txt);var t0=performance.now(),last=-1;
+  function run(){if(ran)return;ran=true;if(wait)setTimeout(go,wait);else go();}
+  function go(){el.setAttribute('aria-label',txt);var t0=performance.now(),last=-1;
    function f(){var e=performance.now()-t0,k=Math.floor(e/TICK);
     if(e>=(n-1)*STEP+HOLD){el.textContent=txt;el.removeAttribute('aria-label');return;}
     if(k!==last){last=k;var s='';for(var i=0;i<n;i++){var a=i*STEP,c=txt.charAt(i);s+=(c===' '||e<a||e>=a+HOLD)?c:CH.charAt(Math.floor(Math.random()*CH.length));}el.textContent=s;}
@@ -514,7 +515,7 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
  }
  $$('.hist').forEach(timeline);
  if(reduce)return;
- if(fx==='s2')$$('.hero.sub h1,.row h3').forEach(function(el){if(!el.children.length&&/^[\x20-\x7E]+$/.test(el.textContent))scramble(el);});
+ if(fx==='s2')$$('.hero.sub h1,.row h3').forEach(function(el){if(!el.children.length&&/^[\x20-\x7E]+$/.test(el.textContent))scramble(el,el.closest('.ap')?400:0);});
  $$('.pin').forEach(pin);
  $$('.ab-arch').forEach(arch);
  $$('[data-stars]').forEach(stars);
