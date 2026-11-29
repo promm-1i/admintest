@@ -251,7 +251,8 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .way li:before{content:"- "}
 .way .note{margin-top:14px;padding:12px 18px;background:rgba(148,0,211,.2);color:#ffb3b3}
 .way .l5{color:#c39be0}.way .l2{color:#6fd07a}.way .bb{color:#8fb0ff}.way .bg{color:#7fd36a}
-@media (max-width:900px){.way{padding:60px 0 10px}.way h2{font-size:26px;margin-bottom:24px}
+@media (max-width:900px){.btn{min-height:44px;padding:0 16px}.snav3 a,.ctabs button{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px}
+ .way{padding:60px 0 10px}.way h2{font-size:26px;margin-bottom:24px}
  .way-r{grid-template-columns:40px 1fr;gap:14px;padding:26px 0}.way .ic svg{width:34px;height:34px}.way p,.way li{font-size:15.5px}}
 
 /* ── 합본 공통: 머리·바닥은 시안 1(블랙&골드) 값 그대로, 보라는 옛 홈페이지 색 ── */
@@ -278,6 +279,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .gf-sns svg{width:22px;height:22px;fill:currentColor}
 .gf-sns>a:hover{color:var(--g-plight)}
 .gf-store{display:inline-flex;align-items:center;min-height:40px;margin-left:10px;padding:0 16px;border:1px solid var(--g-gold);color:var(--g-gold);font:700 12px/1 var(--g-body);letter-spacing:.04em}
+.gf-sns>a.gf-store{width:auto;height:auto;min-height:40px}
 a.gf-store:hover{background:var(--g-gold);color:#000}
 .gf-cr{margin:26px 0 0;font-size:12px;letter-spacing:.04em;color:#9a948a}
 .gf-fl{margin-top:26px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px}
@@ -413,8 +415,8 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
       ['.split .tx>p,.split .tx>h3,.three .t,.welcome .box,.cpanel,.boxb,.ab-co p,.ab-co .lg,.ab-gr .tx>p,.ab-gr .sg,.ab-gr .ph>img,.art .cols>div,.art .sch,.art .hl','fade']]
  };
  if(!reduce&&SETS[fx]&&'IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;io.unobserve(el);el.classList.add('rv-on');
-   setTimeout(function(){el.classList.add('rv-done');},1200);});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting||(x.intersectionRatio<.15&&x.intersectionRect.height<innerHeight*.18))return;var el=x.target;io.unobserve(el);el.classList.add('rv-on');
+   setTimeout(function(){el.classList.add('rv-done');},1200);});},{threshold:[0,.02,.04,.07,.1,.15],rootMargin:'0px 0px -6% 0px'});
   SETS[fx].forEach(function(g){var seen=new Map();$$(g[0]).forEach(function(el){if(el.hasAttribute('data-rv'))return;
    var p=el.parentNode,k=seen.get(p)||0;seen.set(p,k+1);el.setAttribute('data-rv',g[1]);el.style.setProperty('--i',Math.min(k,8));io.observe(el);});});
  }
@@ -487,15 +489,17 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
     if(k!==last){last=k;var s='';for(var i=0;i<n;i++){var a=i*STEP,c=txt.charAt(i);s+=(c===' '||e<a||e>=a+HOLD)?c:CH.charAt(Math.floor(Math.random()*CH.length));}el.textContent=s;}
     requestAnimationFrame(f);}
    requestAnimationFrame(f);}
-  whenVisible(el,.6,run);
+  var armed=false;function arm(){if(armed)return;armed=true;whenVisible(el,.6,run);}
+  if(d.fonts&&d.fonts.ready){d.fonts.ready.then(arm);setTimeout(arm,1000);}else arm();
  }
  /* 7. 고정된 큰 제목 위로 사진 카드 (11-29 스크롤 효과 ②) */
  function pin(w){
-  var tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),raf=0;if(!tr)return;
+  var tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),offs=[],raf=0;if(!tr)return;
+  function measure(){offs=cards.map(function(c){return c.offsetTop;});}
   function upd(){raf=0;var vh=innerHeight,t=tr.getBoundingClientRect().top;
-   cards.forEach(function(c){var p=Math.max(0,Math.min(1,(vh-(t+c.offsetTop))/(vh*.55)));c.style.setProperty('--p',p.toFixed(3));});}
+   cards.forEach(function(c,i){var p=Math.max(0,Math.min(1,(vh-(t+offs[i]))/(vh*.55)));c.style.setProperty('--p',p.toFixed(3));});}
   function req(){if(!raf)raf=requestAnimationFrame(upd);}
-  upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  measure();upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){measure();req();});addEventListener('load',function(){measure();req();});
  }
  /* 8. 아치 사진 (11-29 스크롤 효과 ③) */
  function arch(a){

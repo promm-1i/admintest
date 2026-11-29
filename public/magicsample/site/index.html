@@ -182,6 +182,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .card h3,.col h3{background:#d4b054;color:#000}
 .card img{border-bottom:3px solid #d4b054}
 .card .go{color:#d4b054}
+.cards .card{display:flex;flex-direction:column}.cards .card .go{margin-top:auto}
 .col li{border-bottom:1px dotted rgba(212,176,84,.35)}
 .show small{color:#d4b054}
 .show p{color:#e9dfc8}
@@ -189,6 +190,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .pair h4{color:#d4b054}
 .hand{color:#d4b054}
 .hero h1{color:#fff}.hero p .k{color:#d4b054}
+.hero p .tel{font:400 .8em/1 Montserrat,sans-serif;font-style:normal;letter-spacing:.02em;color:inherit;white-space:nowrap}
 .list h2{color:#d4b054}
 
 /* ── 합본 공통: 머리·바닥은 시안 1(블랙&골드) 값 그대로, 보라는 옛 홈페이지 색 ── */
@@ -215,6 +217,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .gf-sns svg{width:22px;height:22px;fill:currentColor}
 .gf-sns>a:hover{color:var(--g-plight)}
 .gf-store{display:inline-flex;align-items:center;min-height:40px;margin-left:10px;padding:0 16px;border:1px solid var(--g-gold);color:var(--g-gold);font:700 12px/1 var(--g-body);letter-spacing:.04em}
+.gf-sns>a.gf-store{width:auto;height:auto;min-height:40px}
 a.gf-store:hover{background:var(--g-gold);color:#000}
 .gf-cr{margin:26px 0 0;font-size:12px;letter-spacing:.04em;color:#9a948a}
 .gf-fl{margin-top:26px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px}
@@ -297,7 +300,7 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
 <header class="gh"><a class="gh-logo" href="/magicsample/site/" aria-label="처음으로"><span class="gh-lw"><img src="/magicsample/img/logo-gold-2l.png" alt="Artis Σ Creative &amp; Co." width="717" height="278"><span class="fx-shm" aria-hidden="true"></span></span></a><nav class="gh-nav" aria-label="주 메뉴"><a href="/magicsample/site/about/">About</a><a href="/magicsample/site/academy/">Academy</a><a href="/magicsample/site/concert/">For Performance</a><a href="/magicsample/site/item/stage/">Magic Item</a><a class="gh-btn" href="/magicsample/site/contact/"><span class="ko">수강 · 공연 문의</span></a></nav></header>
 <section class="hero" data-stars data-sparkle><span class="hand l" aria-hidden="true">☜</span><div class="in">
  <h1>Artis Σ Creative &amp; Co.</h1>
- <p><span class="k"><span class="ko">마술, 당신의 삶에 마법을 더하다.</span></span><br>Enjoy Unique = Happy Magic · 010-9050-8642</p>
+ <p><span class="k"><span class="ko">마술, 당신의 삶에 마법을 더하다.</span></span><br>Enjoy Unique = Happy Magic · <a class="tel" href="tel:01090508642">010-9050-8642</a></p>
 </div><span class="hand r" aria-hidden="true">☞</span></section>
 
 <div class="room" id="about">
@@ -331,8 +334,8 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
       ['.split .tx>p,.split .tx>h3,.three .t,.welcome .box,.cpanel,.boxb,.ab-co p,.ab-co .lg,.ab-gr .tx>p,.ab-gr .sg,.ab-gr .ph>img,.art .cols>div,.art .sch,.art .hl','fade']]
  };
  if(!reduce&&SETS[fx]&&'IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;io.unobserve(el);el.classList.add('rv-on');
-   setTimeout(function(){el.classList.add('rv-done');},1200);});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting||(x.intersectionRatio<.15&&x.intersectionRect.height<innerHeight*.18))return;var el=x.target;io.unobserve(el);el.classList.add('rv-on');
+   setTimeout(function(){el.classList.add('rv-done');},1200);});},{threshold:[0,.02,.04,.07,.1,.15],rootMargin:'0px 0px -6% 0px'});
   SETS[fx].forEach(function(g){var seen=new Map();$$(g[0]).forEach(function(el){if(el.hasAttribute('data-rv'))return;
    var p=el.parentNode,k=seen.get(p)||0;seen.set(p,k+1);el.setAttribute('data-rv',g[1]);el.style.setProperty('--i',Math.min(k,8));io.observe(el);});});
  }
@@ -405,15 +408,17 @@ html body [data-rv].rv-done{will-change:auto;transition-delay:0s}
     if(k!==last){last=k;var s='';for(var i=0;i<n;i++){var a=i*STEP,c=txt.charAt(i);s+=(c===' '||e<a||e>=a+HOLD)?c:CH.charAt(Math.floor(Math.random()*CH.length));}el.textContent=s;}
     requestAnimationFrame(f);}
    requestAnimationFrame(f);}
-  whenVisible(el,.6,run);
+  var armed=false;function arm(){if(armed)return;armed=true;whenVisible(el,.6,run);}
+  if(d.fonts&&d.fonts.ready){d.fonts.ready.then(arm);setTimeout(arm,1000);}else arm();
  }
  /* 7. 고정된 큰 제목 위로 사진 카드 (11-29 스크롤 효과 ②) */
  function pin(w){
-  var tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),raf=0;if(!tr)return;
+  var tr=w.querySelector('.pin-track'),cards=$$('.pcard',w),offs=[],raf=0;if(!tr)return;
+  function measure(){offs=cards.map(function(c){return c.offsetTop;});}
   function upd(){raf=0;var vh=innerHeight,t=tr.getBoundingClientRect().top;
-   cards.forEach(function(c){var p=Math.max(0,Math.min(1,(vh-(t+c.offsetTop))/(vh*.55)));c.style.setProperty('--p',p.toFixed(3));});}
+   cards.forEach(function(c,i){var p=Math.max(0,Math.min(1,(vh-(t+offs[i]))/(vh*.55)));c.style.setProperty('--p',p.toFixed(3));});}
   function req(){if(!raf)raf=requestAnimationFrame(upd);}
-  upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  measure();upd();addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){measure();req();});addEventListener('load',function(){measure();req();});
  }
  /* 8. 아치 사진 (11-29 스크롤 효과 ③) */
  function arch(a){
