@@ -1198,10 +1198,52 @@ function FaqPage() {
   return <main className="re-sub-page"><PageInfo category="고객센터" title="자주 묻는 질문" /><Contents><LocalNav group="고객센터" path="/faq" /><Section split title="질문 찾기"><BoardSearch value={keyword} onChange={setKeyword} label="자주 묻는 질문 검색" /><div className="re-faq">{items.map((item) => <details key={item.question}><summary><span>Q</span><strong>{item.question}</strong><i /></summary><div><span>A</span><p>{item.answer}</p></div></details>)}</div>{items.length === 0 && <p className="re-board__state">검색 결과가 없습니다</p>}</Section><ContactBand /></Contents></main>;
 }
 
+const APP_FILTERS = [
+  { key: "all", label: "전체" },
+  { key: "tablet", label: "PC + 태블릿" },
+  { key: "phone", label: "PC + 폰" },
+  { key: "solo", label: "PC 없이" },
+] as const;
+type AppFilter = (typeof APP_FILTERS)[number]["key"];
+/** 앱마다 첫 줄 사실("안드로이드 태블릿 앱 · 윈도우 PC 프로그램")에서 기기 조합을 읽는다. 새 앱도 그 줄만 같은 꼴로 쓰면 알아서 들어간다 */
+function inFilter(app: (typeof APPS)[number], filter: AppFilter) {
+  const [device, partner = ""] = app.facts[0].split(" · ");
+  if (filter === "all") return true;
+  if (filter === "solo") return !partner.includes("PC");
+  return partner.includes("PC") && device.includes(filter === "tablet" ? "태블릿" : "폰");
+}
+
 function AppsPage() {
+  // 11-29 대표님 "좌측에 필터기능같은거나 플로팅으로 출시앱들 한눈에" — 왼쪽 칸에 기기 필터와 앱 목록, 넓은 화면에선 따라 내려온다
+  const [filter, setFilter] = useState<AppFilter>("all");
+  const [current, setCurrent] = useState<string>(APPS[0].slug);
+  const listRef = useRef<HTMLElement>(null);
+  const apps = APPS.filter((app) => inFilter(app, filter));
+  useEffect(() => {
+    // 화면 가운데를 지나는 앱을 왼쪽 목록에 표시한다
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && setCurrent(entry.target.id.slice(4))), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll(".re-app").forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [filter]);
+  const smooth = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+  const pick = (next: AppFilter) => {
+    setFilter(next);
+    // 아래로 내려와 있으면 목록 맨 위로 올린다. 그대로 두면 앱이 줄어든 만큼 빈 곳에 떨어진다
+    if (listRef.current && listRef.current.getBoundingClientRect().top < 0) listRef.current.scrollIntoView({ behavior: smooth() });
+  };
+  const jump = (event: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
+    event.preventDefault();
+    document.getElementById(`app-${slug}`)?.scrollIntoView({ behavior: smooth() });
+  };
   return <main className="re-sub-page"><PageInfo category="NOVERIQ" title="앱" /><Contents>
-    <Section split title="출시한 앱"><div className="re-apps">
-      {APPS.map((app) => { const width = "photoWidth" in app ? app.photoWidth : 1536; return <article className="re-app" key={app.slug}>
+    <section className="re-section re-section--split re-apps-section" ref={listRef} data-reveal>
+      <div className="re-apps-side">
+        <h2 className="re-section__h2">출시한 앱</h2>
+        <div className="re-apps-filter" role="group" aria-label="쓰는 기기로 고르기">{APP_FILTERS.map((item) => <button type="button" key={item.key} aria-pressed={filter === item.key} onClick={() => pick(item.key)}>{item.label}<span>{APPS.filter((app) => inFilter(app, item.key)).length}</span></button>)}</div>
+        <ul className="re-apps-index">{apps.map((app) => <li key={app.slug}><a href={`#app-${app.slug}`} aria-current={current === app.slug ? "true" : undefined} onClick={(event) => jump(event, app.slug)}><img src={app.icon} width="40" height="40" alt="" /><span><b>{app.name}</b><small>{app.line}</small></span></a></li>)}</ul>
+      </div>
+      <div className="re-section__body"><div className="re-apps">
+      {apps.map((app) => { const width = "photoWidth" in app ? app.photoWidth : 1536; return <article className="re-app" id={`app-${app.slug}`} key={app.slug}>
         <a className="re-app__photo" href={app.href} tabIndex={-1} aria-hidden="true"><img src={app.photoSmall} srcSet={`${app.photoSmall} ${width / 2}w, ${app.photo} ${width}w`} sizes="(max-width: 1023px) 100vw, 900px" alt="" loading="lazy" decoding="async" /></a>
         <div className="re-app__body">
           <img className="re-app__icon" src={app.icon} width="64" height="64" alt="" />
@@ -1212,7 +1254,7 @@ function AppsPage() {
           <a className="re-pill" href={app.href}>{app.name} 보기<ArrowRight /></a>
         </div>
       </article>; })}
-    </div></Section>
+    </div></div></section>
   </Contents></main>;
 }
 

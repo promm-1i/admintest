@@ -1467,3 +1467,34 @@ html:has(#re-mobile-menu:not([aria-hidden="true"])){overflow:hidden}
 .re-app__facts li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6;color:var(--re-text,#1f2428)}
 .re-app__facts svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--re-blue-ink,#1468d8)}
 .re-app .re-pill svg{width:18px;height:18px;margin-left:6px}
+/* 왼쪽 칸: 기기 필터와 앱 목록. 넓은 화면에선 머리(110px) 아래에 붙어 따라 내려온다 */
+.re-apps-section,.re-app{scroll-margin-top:150px}
+.re-apps-side{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow-y:auto;overscroll-behavior:contain}
+.re-apps-filter{margin-top:32px;display:flex;flex-wrap:wrap;gap:6px}
+.re-apps-filter button{height:40px;padding:0 13px;display:inline-flex;align-items:center;gap:5px;border:1px solid #e1e1e1;border-radius:999px;background:#fff;font-size:14px;color:var(--re-muted,#767676);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.re-apps-filter button:hover{color:var(--re-ink,#1a1a1a);border-color:#1a1a1a}
+.re-apps-filter button[aria-pressed=true]{color:#fff;background:var(--re-blue,#1572ed);border-color:transparent}
+.re-apps-filter span{font-size:13px;opacity:.75}
+.re-apps-index{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.re-apps-index a{display:flex;align-items:center;gap:14px;padding:6px 12px;border-radius:14px;transition:background .2s}
+.re-apps-index a:hover{background:#fafafa}
+.re-apps-index a[aria-current=true]{background:#f5f5f7}
+.re-apps-index a[aria-current=true] b{color:var(--re-blue-ink,#1468d8)}
+.re-apps-index img{flex:none;width:40px;height:40px;border-radius:10px}
+.re-apps-index span{min-width:0}
+.re-apps-index b{display:block;font-size:16px;line-height:1.4;font-weight:700;color:#0a0c0e;transition:color .2s}
+.re-apps-index small{display:block;margin-top:1px;font-size:14px;line-height:1.4;color:var(--re-muted,#656d77);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 좁은 화면, 또는 키가 작은 화면(노트북)에선 한 줄 설명을 빼고 아이콘 칸으로 한 번에 보인다 */
+@media (max-width:1023px),(max-height:960px){
+  .re-apps-index{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+  .re-apps-index a{flex-direction:column;gap:8px;padding:10px 2px;text-align:center}
+  .re-apps-index small{display:none}
+  .re-apps-index b{font-size:13px;font-weight:600;white-space:nowrap}
+}
+@media (max-width:1023px){
+  /* 좁은 화면에선 따라오지 않는다 */
+  .re-apps-section,.re-app{scroll-margin-top:76px}
+  .re-apps-side{position:static;max-height:none;overflow:visible}
+  .re-apps-filter{margin-top:24px;gap:4px}
+  .re-apps-filter button{padding:0 10px;font-size:13px}
+}
