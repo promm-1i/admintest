@@ -78,8 +78,9 @@ a:hover { text-decoration-thickness: 2px; }
 .scene.flip { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); grid-template-areas: "photo copy"; }
 .scene > img {
   grid-area: photo; display: block; width: 100%; height: auto;
-  /* the store picture's floor fades into the page */
-  -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent);
+  /* only the last 20px fades, so the picture's bottom edge leaves no seam; the store composition itself stays whole
+     (12-02 대표님 "스토어 이미지는 밑이 안 잘렸는데 왜 잘렸어" — 84% 부터 녹이던 것을 줄임) */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
 }
 .scene .copy { grid-area: copy; position: relative; z-index: 1; }
 .scene + .scene { margin-top: 32px; }
@@ -110,14 +111,14 @@ a:hover { text-decoration-thickness: 2px; }
 .trio h3 { margin: 0; text-align: center; font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -.03em; line-height: 1.3; }
 .trio h3 span { display: block; }
 .trio h3 .soft { color: var(--soft); }
-.trio img { display: block; width: 100%; height: auto; margin-top: 12px; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.trio img { display: block; width: 100%; height: auto; margin-top: 12px; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); }
 
 /* ---------- two store pictures that run into each other (one phone across the edge), shown as one wide picture,
    the second picture's caption above it; on a phone the picture is wider than the screen and slides sideways ---------- */
 .pano { max-width: var(--wide); margin: 0 auto; padding: 24px 24px 0; }
 .pano .copy { text-align: center; }
 .pano .scroller { margin-top: 20px; }
-.pano img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.pano img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); }
 
 /* ---------- the practical part ---------- */
 .sect { max-width: var(--text); margin: 0 auto; padding: 136px 24px 0; }

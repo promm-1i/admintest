@@ -22,6 +22,11 @@ try {
   /* 저장소를 못 쓰면 이번 방문 안에서만 기억한다 */
 }
 
+/** "/apps" 와 "/apps/" 는 같은 쪽이다 — 정적 쪽(앱 안내 등)에서 뒤로 오면 Netlify 가 "/apps" 를 "/apps/" 로 301 한다 */
+const normPath = (pathname: string, search: string) => (pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname) + search;
+/** 이 문서가 뒤로·앞으로 가기로 새로 열렸는지 — 그 301 을 거치면 기록 항목의 key 가 사라져 "default" 가 된다(12-02 생활 앱 → 앱 목록) */
+const openedByBackForward = (performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward";
+
 let restoredKey: string | null = null;
 /** 이 기록 항목을 뒤로 가기로 돌아와 보던 위치로 되돌렸는지 — 그랬으면 쪽이 따로 스크롤하지 않는다 */
 export function wasScrollRestored(key: string) {
@@ -67,7 +72,7 @@ function scrollToHash(id: string) {
 export function ScrollToTop() {
   const { pathname, search, hash, key } = useLocation();
   const navType = useNavigationType();
-  const current = useRef({ key, path: pathname + search });
+  const current = useRef({ key, path: normPath(pathname, search) });
   const prev = useRef<{ pathname: string; hash: string } | null>(null);
 
   useEffect(() => {
@@ -76,6 +81,7 @@ export function ScrollToTop() {
     const save = () => {
       // 화면이 바뀐 직후(높이가 줄며 생기는 스크롤)는 이미 새 화면으로 들어간다 — current 는 그리기 전에 바뀐다
       positions.set(current.current.key, { y: window.scrollY, path: current.current.path });
+      positions.set(`path:${current.current.path}`, { y: window.scrollY, path: current.current.path });
       window.clearTimeout(timer);
       timer = window.setTimeout(persist, 250);
     };
@@ -91,12 +97,15 @@ export function ScrollToTop() {
   // 그리기 전에 처리한다 — 새 화면이 더 짧으면 높이가 줄며 스크롤 이벤트가 나서
   // 되돌릴 위치를 덮어쓰기 전에 읽어야 하고, 엉뚱한 위치가 한 번 비치는 것도 막는다
   useLayoutEffect(() => {
-    const path = pathname + search;
-    const saved = navType === "POP" ? positions.get(key) : undefined;
+    const path = normPath(pathname, search);
+    let saved = navType === "POP" ? positions.get(key) : undefined;
+    if (saved && saved.path !== path) saved = undefined;
+    // 정적 쪽에 다녀와 새로 열린 문서는 key 가 바뀌었을 수 있다 — 같은 주소에서 마지막으로 보던 위치로
+    if (!saved && navType === "POP" && openedByBackForward) saved = positions.get(`path:${path}`);
     current.current = { key, path };
     const before = prev.current;
     prev.current = { pathname, hash };
-    if (saved && saved.path === path) {
+    if (saved) {
       restoredKey = key;
       restore(saved.y);
       return;
