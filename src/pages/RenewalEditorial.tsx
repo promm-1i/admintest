@@ -1218,16 +1218,16 @@ function inFilter(app: (typeof APPS)[number], filter: AppFilter) {
  * 상세 페이지가 없어서 플레이스토어로 바로 보낸다. 한 줄은 스토어 짧은 설명 그대로, 아이콘은 스토어 아이콘 512.
  */
 const LIFE_APPS = [
-  { slug: "shiftcalendar", name: "바이시프트", pkg: "app.mintcloud.shiftcalendar", line: "3교대, 4조2교대 근무 순서를 한 번 고르면 달력이 채워지고 출근 전에 알림이 와요" },
-  { slug: "dadal", name: "다달이", pkg: "com.mintcloud.monthlybills", line: "OTT, 통신비, 보험료. 이번 달 얼마 남았는지 바로 보여요" },
-  { slug: "giftwallet", name: "기프티콘 지갑", pkg: "com.mintcloud.giftwallet", line: "카톡으로 받은 기프티콘, 유효기간 끝나기 전에 알림이 와요" },
-  { slug: "schoolmeal", name: "급식 시간표", pkg: "com.mintcloud.schoolmeal", line: "오늘 점심 뭐 나와? 우리 학교 급식과 시간표를 로그인 없이 바로" },
-  { slug: "petcare", name: "누가 밥 줬어?", pkg: "com.mintcloud.petcare", line: "강아지 고양이 밥, 누가 언제 줬는지 가족 모두의 폰에 바로 남아요" },
-  { slug: "todayfood", name: "오늘 뭐 먹지?", pkg: "com.mintcloud.todayfood", line: "어제 먹은 건 빼고 지금 끼니에 맞는 메뉴가 하나 떠 있어요" },
-  { slug: "todaychoice", name: "픽로그", pkg: "com.mintcloud.todaychoice", line: "할 얘기가 떨어졌을 때, 밸런스 게임 질문 하나만 물어봐도 이야기가 다시 이어져요" },
-  { slug: "passwordgenerator", name: "비밀번호 생성기", pkg: "app.mintcloud.passwordgenerator", line: "가입 화면이 '특수문자는 !@#만' 할 때, 그 규칙대로 비밀번호를 바로 만들어요" },
-  { slug: "randomlotto", name: "랜덤로또", pkg: "app.mintcloud.randomlotto2", line: "로또 번호 다섯 줄을 뽑아 두고, 추첨이 끝나면 당첨번호를 넣어 한 번에 맞춰 봐요" },
-  { slug: "wordpath", name: "두 글자 길찾기", pkg: "com.mintcloud.wordpath", line: "김치에서 레몬까지, 한 글자씩 바꿔 몇 번 만에 갈 수 있을까요?" },
+  { slug: "shiftcalendar", name: "바이시프트", line: "3교대, 4조2교대 근무 순서를 한 번 고르면 달력이 채워지고 출근 전에 알림이 와요" },
+  { slug: "dadal", name: "다달이", line: "OTT, 통신비, 보험료. 이번 달 얼마 남았는지 바로 보여요" },
+  { slug: "giftwallet", name: "기프티콘 지갑", line: "카톡으로 받은 기프티콘, 유효기간 끝나기 전에 알림이 와요" },
+  { slug: "schoolmeal", name: "급식 시간표", line: "오늘 점심 뭐 나와? 우리 학교 급식과 시간표를 로그인 없이 바로" },
+  { slug: "petcare", name: "누가 밥 줬어?", line: "강아지 고양이 밥, 누가 언제 줬는지 가족 모두의 폰에 바로 남아요" },
+  { slug: "todayfood", name: "오늘 뭐 먹지?", line: "어제 먹은 건 빼고 지금 끼니에 맞는 메뉴가 하나 떠 있어요" },
+  { slug: "todaychoice", name: "픽로그", line: "할 얘기가 떨어졌을 때, 밸런스 게임 질문 하나만 물어봐도 이야기가 다시 이어져요" },
+  { slug: "passwordgenerator", name: "비밀번호 생성기", line: "가입 화면이 '특수문자는 !@#만' 할 때, 그 규칙대로 비밀번호를 바로 만들어요" },
+  { slug: "randomlotto", name: "랜덤 로또", line: "로또 번호 다섯 줄을 뽑아 두고, 추첨이 끝나면 당첨번호를 넣어 한 번에 맞춰 봐요" },
+  { slug: "wordpath", name: "두 글자 길찾기", line: "김치에서 레몬까지, 한 글자씩 바꿔 몇 번 만에 갈 수 있을까요?" },
 ];
 
 function AppsPage() {
@@ -1276,12 +1276,12 @@ function AppsPage() {
     <section className="re-section re-section--split re-life-section" id="life-apps" data-reveal>
       <div className="re-life-side">
         <h2 className="re-section__h2">생활 앱</h2>
-        <p className="re-life-side__text">폰 하나로 쓰는 작은 앱입니다. 플레이스토어에서 바로 받습니다.</p>
+        <p className="re-life-side__text">폰 하나로 쓰는 작은 앱입니다. 앱을 누르면 쓰는 법과 받는 곳이 나옵니다.</p>
       </div>
       <div className="re-section__body"><ul className="re-life">
-        {LIFE_APPS.map((app) => <li key={app.slug}><a className="re-life__card" href={`https://play.google.com/store/apps/details?id=${app.pkg}`} target="_blank" rel="noopener noreferrer">
+        {LIFE_APPS.map((app) => <li key={app.slug}><a className="re-life__card" href={`/${app.slug}/`}>
           <img src={`/${app.slug}/icon.png`} width="56" height="56" alt="" loading="lazy" decoding="async" />
-          <span className="re-life__text"><b>{app.name}</b><small>{app.line}</small><em>플레이스토어에서 받기<ArrowRight /></em></span>
+          <span className="re-life__text"><b>{app.name}</b><small>{app.line}</small><em>자세히 보기<ArrowRight /></em></span>
         </a></li>)}
       </ul></div>
     </section>
