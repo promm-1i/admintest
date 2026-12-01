@@ -20,7 +20,7 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
  * index.html의 기본값("NOVERIQ — 홈페이지부터 플랫폼형 웹까지")으로 뜨므로
  * og:title · og:description · og:url 과 canonical 까지 함께 맞춘다.
  */
-export function usePageTitle(title: string, description?: string) {
+export function usePageTitle(title: string, description?: string, image?: string) {
   useEffect(() => {
     document.title = title;
 
@@ -28,6 +28,8 @@ export function usePageTitle(title: string, description?: string) {
     setMeta("property", "og:title", title);
     setMeta("property", "og:url", url);
     setMeta("name", "twitter:title", title);
+    // 12-01: 공유 사진을 따로 정한 페이지(/apps)만 바꾸고, 나머지는 index.html 기본 사진으로 되돌린다
+    setMeta("property", "og:image", ORIGIN + (image || "/og-image.jpg?v=2"));
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -42,5 +44,5 @@ export function usePageTitle(title: string, description?: string) {
       setMeta("property", "og:description", description);
       setMeta("name", "twitter:description", description);
     }
-  }, [title, description]);
+  }, [title, description, image]);
 }
