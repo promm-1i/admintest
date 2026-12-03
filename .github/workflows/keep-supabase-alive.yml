@@ -33,3 +33,13 @@ jobs:
           curl -sS -o /dev/null -w "24go auth: %{http_code}\n" --fail "$B/auth/v1/health" -H "$H1"
         env:
           SUPABASE_ANON_KEY_24GO: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsb2RoaHd4eW9xc3hnZWpvcW1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzMTMxNDQsImV4cCI6MjEwMTg4OTE0NH0.TspnPtNmcpC1a4T78q5KBkccwMmML57DnQVytExMcao"
+
+      # 펫케어 앱 — separate project (2026-12-03 일시정지 경고 메일 뒤 추가).
+      # 24go 와 같은 방식: public.ping_keepalive() 가 ops.keepalive 한 줄만 갱신한다.
+      # 키는 저장소에 적지 않고 저장소 비밀값 PETCARE_PUBLISHABLE_KEY 로 받는다.
+      - name: Ping Supabase — petcare app
+        run: |
+          B="https://hgwomrussxfdnsvnipvb.supabase.co"
+          curl -sS -w "\npetcare keepalive: %{http_code}\n" --fail -X POST "$B/rest/v1/rpc/ping_keepalive" -H "apikey: ${PETCARE_KEY}" -H "Content-Type: application/json" -d '{}'
+        env:
+          PETCARE_KEY: ${{ secrets.PETCARE_PUBLISHABLE_KEY }}
