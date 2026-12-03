@@ -1230,6 +1230,9 @@ const LIFE_APPS = [
   { slug: "wordpath", name: "두 글자 길찾기", line: "김치에서 레몬까지, 한 글자씩 바꿔 몇 번 만에 갈 수 있을까요?" },
 ];
 
+/** 12-03 대표님 "앱 추가되면 자동 반영" — 회사 소개의 '출시한 앱' 숫자는 /apps 목록(바이 시리즈 + 생활 앱)을 센다 */
+export const RELEASED_APP_COUNT = APPS.length + LIFE_APPS.length;
+
 function AppsPage() {
   // 11-29 대표님 "좌측에 필터기능같은거나 플로팅으로 출시앱들 한눈에" — 왼쪽 칸에 기기 필터와 앱 목록, 넓은 화면에선 따라 내려온다
   const [filter, setFilter] = useState<AppFilter>("all");

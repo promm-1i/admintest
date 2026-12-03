@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Send } from "lucide-react";
 import { Reveal } from "@/pages/services/previewKit";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { RELEASED_APP_COUNT } from "@/pages/RenewalEditorial";
 
 // 11-25 앱 먼저: 하는 일 셋 = PC · 태블릿 앱 / 폰 앱 / 홈페이지 제작. 앱 문장은 /apps(RenewalEditorial APPS) 사실 그대로.
 const CORE_VALUES = [
@@ -28,7 +29,7 @@ const CORE_VALUES = [
 ];
 
 const STAT_ITEMS = [
-  { value: "7", label: "출시한 앱" },
+  { value: String(RELEASED_APP_COUNT), label: "출시한 앱" },
   { value: "안드로이드", label: "폰 · 태블릿 앱" },
   { value: "윈도우", label: "PC 프로그램" },
 ];
