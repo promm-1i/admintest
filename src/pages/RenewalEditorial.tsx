@@ -793,6 +793,14 @@ const APPS = [
     facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "집 와이파이 자동 보내기 · 밖에서 집 PC 열기 · 7일 동안 열리는 링크", "윈도우 11 · 안드로이드 11 이상"],
   },
   {
+    slug: "bydesk", name: "바이데스크", href: "/bydesk/", icon: "/bydesk/icon.png",
+    line: "폰으로 내 PC 원격",
+    desc: "안드로이드 폰에서 윈도우 PC 화면을 보면서 누르고, 한글로 씁니다. 같은 와이파이에서는 바로, 집 밖에서는 PC에서 켜 두면 연결합니다.",
+    photo: "/bydesk/img/card-ko-1024.webp", photoSmall: "/bydesk/img/card-ko-512.webp", photoWidth: 1024,
+    alt: "가로로 든 폰 화면에 윈도우 PC의 바탕화면과 메모 창이 보인다",
+    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "화면 보기 · 조작 · 한글 입력 · 집 밖에서도 연결", "윈도우 11 · 안드로이드 8 이상"],
+  },
+  {
     slug: "bykeyboard", name: "바이키보드", href: "/bykeyboard/", icon: "/bykeyboard/icon.png",
     line: "폰으로 PC 키보드·마우스",
     desc: "안드로이드 폰이나 태블릿을 윈도우 PC의 트랙패드와 자판으로 씁니다. 폰 자판으로 친 한글이 PC에 그대로 들어가고, 블루투스로 연결하면 PC에 아무것도 깔지 않습니다.",
