@@ -45,7 +45,7 @@ const CORE_ROUTES = [
 const APPS = ["byscreen", "cross", "bypad", "bypen", "byphoto", "bycare", "byview", "bydrive", "bydesk", "bycam", "bykeyboard", "bytouch", "byway", "bymirror"];
 const APP_PAGES = APPS.flatMap((a) => [`/${a}/`, `/${a}/en/`]);
 // 생활 앱 안내 쪽 — public/<앱>/index.html, 한국어만(영어판 없음)
-const LIFE_APPS = ["shiftcalendar", "dadal", "giftwallet", "schoolmeal", "petcare", "todayfood", "todaychoice", "passwordgenerator", "randomlotto", "wordpath"];
+const LIFE_APPS = ["shiftcalendar", "dadal", "giftwallet", "schoolmeal", "petcare", "todayfood", "todaychoice", "passwordgenerator", "randomlotto", "wordpath", "dutchpay", "bycolor", "fridge", "sudoku", "onecard", "yutnori"];
 const LIFE_PAGES = LIFE_APPS.map((a) => `/${a}/`);
 
 // 프리렌더되는 라우트는 dist/<route>/index.html 로 저장되고, Netlify 는 /about 을

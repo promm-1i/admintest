@@ -15,6 +15,12 @@ own edge colour.
 Sources are the files Play serves now (sha256 matched against the ko-KR listing on 2026-12-01). Pick-log's live set
 is older than its repo, so it was downloaded from the listing into play-todaychoice/.
 
+Dutchpay, fridge, sudoku and onecard have photographed scenes (the caption sits on the photo, not on a flat ground), so
+they pin `crop` (the first row below the caption) and the page rounds the picture's corners instead of fading it.
+Their sources are the files Play serves now too (sha256 matched against the ko-KR listing on 2026-12-13, with bycolor
+out-policy-1206 and yutnori out-106). `pat` is the source file name with {n} for the picture number (default
+shot-{n}.png), `names` lists the files in order when they are not numbered, `feature` is the feature graphic's name.
+
 Usage: python web_images.py <slug> [<slug> ...]   (prints each picture's size, for the page's width/height)
 """
 import sys
@@ -42,6 +48,15 @@ APPS = {
     "passwordgenerator": {"src": WEB / "passwordgenerator" / OUT, "shots": [1, 4, 5, 6, 7], "pano": (2, 3)},
     "randomlotto": {"src": WEB / "randomlotto" / OUT, "shots": [1, 4, 5, 6, 7, 8], "pano": (2, 3)},
     "wordpath": {"src": WEB / "wordpath" / OUT_MIX, "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+    "dutchpay": {"src": WEB / "dutchpay/design/store/scene-v1/out/ko", "pat": "phone-{n}.png", "crop": 340, "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+    "fridge": {"src": WEB / "fridge/design/store/scene-v1/out/ko", "pat": "phone-{n}.png", "crop": 340, "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+    "sudoku": {"src": WEB / "sudoku/design/store/scene-v1/out/ko", "pat": "phone-{n}.png", "crop": 350, "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+    "onecard": {
+        "src": WEB / "onecard/design/store/v2/out/ko", "crop": 470, "shots": [1, 2, 3, 4, 5, 6, 7, 8], "feature": "graphic-1024x500.png",
+        "names": ["01-play", "02-attack", "03-call", "04-suit", "05-cover", "06-rules", "07-howto", "08-records"],
+    },
+    "bycolor": {"src": WEB / "bycolor/design/store/light-v1/out-policy-1206", "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+    "yutnori": {"src": WEB / "yutnori/design/store/light-v2B/out-106", "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
 }
 
 
@@ -78,7 +93,8 @@ def make(slug: str) -> None:
     cfg = APPS[slug]
     out = ROOT / "public" / slug / "img"
     out.mkdir(parents=True, exist_ok=True)
-    load = lambda n: Image.open(cfg["src"] / f"shot-{n}.png").convert("RGB")
+    name = lambda n: cfg["names"][n - 1] + ".png" if "names" in cfg else cfg.get("pat", "shot-{n}.png").format(n=n)
+    load = lambda n: Image.open(cfg["src"] / name(n)).convert("RGB")
     for n in cfg["shots"]:
         im = load(n)
         top = cfg.get("crops", {}).get(n) or cfg.get("crop") or auto_crop(im)
@@ -94,7 +110,7 @@ def make(slug: str) -> None:
         pano = pano.crop((0, top, pano.width, pano.height))
         save(pano, out, "shot-2-3", (1080, 2160))
         print(f"{slug} shot-2-3 2160x{pano.height} (cut {top})")
-    feat = Image.open(cfg["src"] / "feature-1024x500.png").convert("RGB")
+    feat = Image.open(cfg["src"] / cfg.get("feature", "feature-1024x500.png")).convert("RGB")
     scaled = feat.resize((1200, round(feat.height * 1200 / feat.width)), Image.LANCZOS)
     og = Image.new("RGB", (1200, 630), edge_colour(feat))
     og.paste(scaled, (0, (630 - scaled.height) // 2))
