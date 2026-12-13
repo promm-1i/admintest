@@ -49,10 +49,10 @@ APPS = {
     "randomlotto": {"src": WEB / "randomlotto" / OUT, "shots": [1, 4, 5, 6, 7, 8], "pano": (2, 3)},
     "wordpath": {"src": WEB / "wordpath" / OUT_MIX, "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
     "dutchpay": {"src": WEB / "dutchpay/design/store/scene-v2/out/ko", "pat": "phone-{n}.png", "crop": 340,
-                 "feature": WEB / "dutchpay/design/store/scene-v1/out/ko/feature-1024x500.png", "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+                 "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
     "fridge": {"src": WEB / "fridge/design/store/scene-v2/out/ko", "pat": "phone-{n}.png", "crop": 340, "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
     "sudoku": {"src": WEB / "sudoku/design/store/scene-v2/out/ko", "pat": "phone-{n}.png", "crop": 350,
-                "feature": WEB / "sudoku/design/store/scene-v1/out/ko/feature-1024x500.png", "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
+                "shots": [1, 2, 3, 4, 5, 6, 7, 8]},
     "onecard": {
         "src": WEB / "onecard/design/store/v3/out/ko", "pat": "phone-{n}.png", "crop": 470, "shots": [1, 2, 3, 4, 5, 6, 7, 8],
     },
