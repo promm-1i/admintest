@@ -304,6 +304,7 @@ export const MAIN_NAV: MainNavEntry[] = [
         { label: "바이뷰", href: "/byview/", desc: "남는 폰을 카메라 모니터로" },
         { label: "바이웨이", href: "/byway/", desc: "하트·글자 모양 산책 길" },
         { label: "바이미러", href: "/bymirror/", desc: "깨진 폰 화면을 PC로 보기" },
+        { label: "바이딜레이", href: "/bydelay/", desc: "방금 동작을 몇 초 뒤에 다시 보기" },
       ] },
     ],
   },
@@ -354,5 +355,5 @@ export const MAIN_NAV: MainNavEntry[] = [
 ];
 
 /** SPA 밖에 있는 정적 페이지(public/ 아래). 라우터로 열면 없는 쪽이 되므로 문서 이동으로 연다. */
-export const STATIC_PAGES = ["/byscreen/", "/cross/", "/bypad/", "/bypen/", "/byphoto/", "/bycare/", "/byview/", "/bydrive/", "/bydesk/", "/bykeyboard/", "/bycam/", "/byway/", "/bymirror/"];
+export const STATIC_PAGES = ["/byscreen/", "/cross/", "/bypad/", "/bypen/", "/byphoto/", "/bycare/", "/byview/", "/bydrive/", "/bydesk/", "/bykeyboard/", "/bycam/", "/byway/", "/bymirror/", "/bydelay/"];
 export const isStaticPage = (href: string) => STATIC_PAGES.some((prefix) => href.startsWith(prefix));
