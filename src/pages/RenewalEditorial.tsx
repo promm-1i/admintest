@@ -287,12 +287,13 @@ const HELP_CARDS = [
  * 11-25 업종 템플릿 썸네일 → 앱 일곱 개(사진 · 사실 세 줄 · 앱 쪽 링크).
  */
 function HomeApps() {
+  const root = useRoot();
   const items = HOME_APPS.map((app) => ({ key: app.slug, eng: app.slug.toUpperCase(), name: app.name, rows: app.facts, href: app.href, shot: app.photoSmall }));
   const [open, setOpen] = useState(0);
   return <section className="re-nhn re-nhn--industry">
     <div className="re-nhn__frame">
       <h2 className="re-nhn__heading">출시한 앱</h2>
-      <p className="re-nhn__lead">일곱 개 모두 안드로이드 앱이고, 다섯 개는 윈도우 PC 프로그램과 같이 씁니다.</p>
+      <p className="re-nhn__lead"><Link className="re-biz__more" to={`${root}/apps`}>앱 전체<ArrowRight aria-hidden="true" /></Link></p>
       <ul className="re-acc">{items.map((item, index) => {
         const active = index === open;
         return <li key={item.key} className="re-acc__panel" data-open={active}
@@ -747,7 +748,7 @@ const APPS = [
     desc: "안드로이드 태블릿을 윈도우 PC 옆 화면으로 씁니다. USB 케이블이나 와이파이로 연결하고, 펜과 터치도 PC로 갑니다.",
     photo: "/byscreen/img/hero-ko-1536.webp", photoSmall: "/byscreen/img/hero-ko-768.webp",
     alt: "흰 USB 케이블로 이어진 노트북과 태블릿",
-    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB · 와이파이 · 최대 120프레임", "3일 무료 · 그다음 11,000원 한 번 결제"],
+    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB · 와이파이 · 최대 120프레임", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "cross", name: "바이크로스", href: "/cross/", icon: "/cross/icon.png",
@@ -755,7 +756,7 @@ const APPS = [
     desc: "윈도우 PC의 마우스와 키보드로 USB 케이블에 연결한 안드로이드 태블릿을 씁니다. 화면 끝으로 밀면 태블릿으로 넘어갑니다.",
     photo: "/cross/img/mouse-ko-1536.webp", photoSmall: "/cross/img/mouse-ko-768.webp",
     alt: "흰 USB 케이블로 이어진 노트북과 태블릿, 마우스를 쥔 손",
-    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB 케이블 · 마우스 · 키보드 · 클립보드", "모든 기능 무료 · 광고 없애기 한 번 결제 · 보상형 광고 24시간"],
+    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB 케이블 · 마우스 · 키보드 · 클립보드", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bypad", name: "바이패드", href: "/bypad/", icon: "/bypad/icon.png",
@@ -763,7 +764,7 @@ const APPS = [
     desc: "안드로이드 태블릿을 윈도우 PC의 단축키 버튼판으로 씁니다. 단축키, 문장 입력, 프로그램 열기를 버튼 하나로 하고, 앞에 띄운 프로그램에 맞춰 버튼판이 바뀝니다.",
     photo: "/bypad/img/press-ko-1536.webp", photoSmall: "/bypad/img/press-ko-768.webp",
     alt: "스탠드 불빛 아래 낮게 세운 태블릿의 단축키 버튼을 누르는 손",
-    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB 케이블 · 와이파이 · 단축키 · 문장 · 프로그램 열기", "무료로 시작 · 전체 기능 9,900원 한 번 결제"],
+    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB 케이블 · 와이파이 · 단축키 · 문장 · 프로그램 열기", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bypen", name: "바이펜", href: "/bypen/", icon: "/bypen/icon.png",
@@ -771,7 +772,7 @@ const APPS = [
     desc: "USB 케이블로 연결한 안드로이드 태블릿에 S펜으로 그리면 윈도우 PC 그림 프로그램에 그려집니다. 필압과 기울기, 지우개까지 윈도우 펜으로 들어가고, 드라이버는 깔지 않습니다.",
     photo: "/bypen/img/draw-ko-1536.webp", photoSmall: "/bypen/img/draw-ko-768.webp",
     alt: "흰 USB 케이블로 이어진 노트북과 태블릿, 펜으로 태블릿에 그리는 손",
-    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB 케이블 · S펜 · 필압 · 기울기 · 빈 패드", "3일 무료 · 펜은 계속 무료 · 필압 5,500원"],
+    facts: ["안드로이드 태블릿 앱 · 윈도우 PC 프로그램", "USB 케이블 · S펜 · 필압 · 기울기 · 빈 패드", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "byphoto", name: "바이포토", href: "/byphoto/", icon: "/byphoto/icon.png",
@@ -779,7 +780,7 @@ const APPS = [
     desc: "폰으로 찍은 사진과 동영상을 집 와이파이에서 윈도우 PC로 저절로 백업합니다. 원본 그대로 쌓이고, 밖에서도 집 PC 사진을 봅니다.",
     photo: "/byphoto/img/desk-ko-1536.webp", photoSmall: "/byphoto/img/desk-ko-768.webp",
     alt: "밤 책상의 모니터에 열린 사진 폴더와 손에 든 폰",
-    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "집 와이파이 자동 백업 · 원본 · 밖에서 보기", "집에서는 무료 · 밖에서 쓰기 11,000원 한 번 결제"],
+    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "집 와이파이 자동 백업 · 원본 · 밖에서 보기", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   /* 11-29 바이드라이브 · 바이키보드 · 바이캠 · 바이웨이. 소개 페이지에서 요금을 뺐으므로(11-24) 셋째 줄은 요금 대신 페이지에 적힌 사실.
      바이드라이브 · 바이키보드 · 바이캠은 원본 합성이 1024 폭 세로라 3:2 로 잘라 1024 · 512 판(photoWidth).
@@ -822,7 +823,7 @@ const APPS = [
     desc: "부모님 폰 화면을 내 폰에서 보면서 누를 곳을 짚어 드리고, 대신 눌러 드립니다. 볼 때마다 부모님이 [보여 주기]를 누르셔야 보입니다.",
     photo: "/bycare/img/child-1536.webp", photoSmall: "/bycare/img/child-768.webp",
     alt: "밤 책상 앞에서 손에 든 폰에 부모님 폰의 알람 화면이 보인다",
-    facts: ["안드로이드 폰 앱 · 부모님 폰과 자녀 폰", "보기 · 짚어 주기 · 대신 누르기 · 빨간 테두리", "3일 무료 · 보기는 계속 무료 · 대신 누르기 5,500원"],
+    facts: ["안드로이드 폰 앱 · 부모님 폰과 자녀 폰", "보기 · 짚어 주기 · 대신 누르기 · 빨간 테두리", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "byview", name: "바이뷰", href: "/byview/", icon: "/byview/icon.png",
@@ -830,7 +831,7 @@ const APPS = [
     desc: "삼각대에 세운 폰이 찍는 화면을 남는 폰이나 태블릿에 띄워 보면서 녹화합니다. 모니터에서 녹화를 켜고 끄고, 누른 곳에 초점과 밝기를 맞춥니다.",
     photo: "/byview/img/card-ko-1536.webp", photoSmall: "/byview/img/card-ko-768.webp",
     alt: "어두운 거실에서 두 손으로 든 태블릿에 꽃을 꽂는 손이 보이고, 뒤쪽 삼각대 위에 폰이 서 있다",
-    facts: ["안드로이드 폰 앱 · 폰이나 태블릿 두 대", "와이파이 다이렉트 · 녹화 · 누른 곳 초점 · 밝기", "모든 기능 무료 · 광고 없애기 한 번 결제 · 보상형 광고 24시간"],
+    facts: ["안드로이드 폰 앱 · 폰이나 태블릿 두 대", "와이파이 다이렉트 · 녹화 · 누른 곳 초점 · 밝기", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "byway", name: "바이웨이", href: "/byway/", icon: "/byway/icon.png",
@@ -838,7 +839,7 @@ const APPS = [
     desc: "모양과 거리를 고르면 지금 있는 곳 근처의 실제 길로 그 모양의 길을 만들어 줍니다. 갈림길 앞에서 소리와 진동으로 알려 주고, 다 걸으면 지도 위 그림을 사진으로 저장합니다.",
     photo: "/byway/img/card-ko-1536.webp", photoSmall: "/byway/img/card-ko-768.webp",
     alt: "밤 동네 골목에서 손에 든 폰의 지도에 3.6 km 하트 길이 그려져 있다",
-    facts: ["안드로이드 폰 앱 · 폰 한 대", "하트 · 별 · 글자 · 직접 그리기 · 걷기 · 달리기 · 자전거", "한국 전국과 해외 10개 도시 · 가입 없음 · 광고 없음"],
+    facts: ["안드로이드 폰 앱 · 폰 한 대", "하트 · 별 · 글자 · 직접 그리기 · 걷기 · 달리기 · 자전거", "한국 전국과 해외 10개 도시 · 모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bymirror", name: "바이미러", href: "/bymirror/", icon: "/bymirror/icon.png",
@@ -854,7 +855,7 @@ const APPS = [
     desc: "한 폰으로 찍고 다른 폰이나 태블릿에서 몇 초 뒤에 내 자세를 확인합니다. 놓친 장면은 절반이나 4분의 1 속도로 돌려 보고, 원하는 구간은 최대 30초까지 갤러리에 저장합니다.",
     photo: "/bydelay/img/card-ko-1024.webp", photoSmall: "/bydelay/img/card-ko-512.webp", photoWidth: 1024,
     alt: "두 폰이 나란히 서 있고, 한 폰에는 지연 5초 화면, 다른 폰에는 ‘5초 전’ 표시가 붙은 방의 모습이 보인다",
-    facts: ["안드로이드 폰 앱 · 폰이나 태블릿 두 대, 폰 한 대로도 사용", "몇 초 뒤에 보기 · 느리게 돌려 보기 · 갤러리에 저장", "모든 기능 무료 · 광고 포함 · 광고 없애기 한 번 결제"],
+    facts: ["안드로이드 폰 앱 · 폰이나 태블릿 두 대, 폰 한 대로도 사용", "몇 초 뒤에 보기 · 느리게 돌려 보기 · 갤러리에 저장", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
 ] as const;
 
@@ -901,7 +902,7 @@ function EditorialHome() {
     <HomeLane />
     <section id="scope" className="first re-first">
       <div className="first-intro re-first-intro init re-init">
-        <h2 className="first-heading">PC와<br />태블릿</h2>
+        <h2 className="first-heading"><span>PC와<br />태블릿</span><span className="first-heading-glow" aria-hidden="true">PC와<br />태블릿</span></h2>
         <div className="first-action re-first-intro__actions"><Link className="first-button" to={`${root}/apps`}>앱 전체</Link></div>
         <figure className="first-docs"><img src={`${PHOTOS}/apps-devices-768.webp`} alt="노트북 · 태블릿 · 폰" /></figure>
         <div className="first-lights re-first-lights" aria-hidden="true"><div className="first-light re-first-light"><i className="light-trail blue re-light-trail"><span className="light-trail-circle" /><span className="light-trail-circle" /><span className="light-trail-circle" /></i></div><div className="first-light-small re-first-light re-first-light--small"><i className="light-trail blue small reverse re-light-trail re-light-trail--small"><span className="light-trail-circle" /><span className="light-trail-circle" /><span className="light-trail-circle" /></i></div></div>
