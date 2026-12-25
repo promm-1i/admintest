@@ -857,6 +857,30 @@ const APPS = [
     alt: "두 폰이 나란히 서 있고, 한 폰에는 지연 5초 화면, 다른 폰에는 ‘5초 전’ 표시가 붙은 방의 모습이 보인다",
     facts: ["안드로이드 폰 앱 · 폰이나 태블릿 두 대, 폰 한 대로도 사용", "몇 초 뒤에 보기 · 느리게 돌려 보기 · 갤러리에 저장", "모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
+  {
+    slug: "bystage", name: "바이스테이지", href: "/bystage/", icon: "/bystage/icon.png",
+    line: "발표 시간을 무대에 크게 띄우기",
+    desc: "폰으로 타이머를 조종하면 무대 앞 태블릿이나 노트북에 남은 시간이 크게 뜹니다. 구간마다 순서표를 만들고, 마무리·질문 메시지는 화면 아래 띠로 보냅니다.",
+    photo: "/bystage/img/card-ko-1024.webp", photoSmall: "/bystage/img/card-ko-512.webp", photoWidth: 1024,
+    alt: "붉은 무대 커튼 앞에서 폰에 04:55 타이머가 떠 있고, 뒤쪽 화면에도 같은 시간이 크게 보인다",
+    facts: ["안드로이드 폰 앱 · 태블릿이나 노트북 브라우저 화면", "타이머 · 스톱워치 · 순서표 · 화면 아래 메시지", "모든 기능 무료 · 광고 없애기 한 번 결제"],
+  },
+  {
+    slug: "bybingo", name: "바이빙고", href: "/bybingo/", icon: "/bybingo/icon.png",
+    line: "번호는 폰으로, 번호판은 TV로",
+    desc: "폰으로 번호를 뽑으면 TV나 태블릿에 번호판이 크게 뜹니다. 75볼·90볼·탐볼라를 지원하고, 빙고 카드는 PDF로 만들어 인쇄합니다.",
+    photo: "/bybingo/img/card-ko-1024.webp", photoSmall: "/bybingo/img/card-ko-512.webp", photoWidth: 1024,
+    alt: "태블릿에 빙고 번호판과 부른 번호가 크게 떠 있고, 앞에 폰이 세워져 있다",
+    facts: ["안드로이드 폰 앱 · TV나 태블릿, 노트북 브라우저 화면", "75볼 · 90볼 · 탐볼라 · 카드 PDF 인쇄", "모든 기능 무료 · 광고 없애기 한 번 결제"],
+  },
+  {
+    slug: "bytouch", name: "바이터치", href: "/bytouch/", icon: "/bytouch/icon.png",
+    line: "톡톡 두드리면 그 사람 폰이 떨려요",
+    desc: "떨어져 지내는 두 사람이 쓰는 앱입니다. 두드린 박자 그대로 상대 폰과 갤럭시 워치가 떨립니다. 가입 없이 6자리 번호로 연결하고, 남는 폰은 램프로 씁니다.",
+    photo: "/bytouch/img/card-ko-1024.webp", photoSmall: "/bytouch/img/card-ko-512.webp", photoWidth: 1024,
+    alt: "어두운 방에서 한 손에 쥔 폰의 원 모양 화면을 다른 손가락이 누르고 있다",
+    facts: ["안드로이드 폰 앱 · 상대 폰, 갤럭시 워치도 가능", "6자리 번호로 연결 · 화면이 꺼져 있어도 진동 · 남는 폰은 램프", "가입 없음 · 모든 기능 무료 · 광고 없애기 한 번 결제"],
+  },
 ] as const;
 
 /** 첫 화면 아코디언과 쓰는 모습 카드는 일곱 개에 맞춰 짰다. 11-29 에 넣은 네 앱은 /apps 목록과 메뉴에만 */
@@ -1252,13 +1276,32 @@ const LIFE_APPS = [
   { slug: "todaychoice", name: "픽로그", line: "할 얘기가 떨어졌을 때, 밸런스 게임 질문 하나만 물어봐도 이야기가 다시 이어져요" },
   { slug: "passwordgenerator", name: "비밀번호 생성기", line: "가입 화면이 '특수문자는 !@#만' 할 때, 그 규칙대로 비밀번호를 바로 만들어요" },
   { slug: "randomlotto", name: "랜덤 로또", line: "로또 번호 다섯 줄을 뽑아 두고, 추첨이 끝나면 당첨번호를 넣어 한 번에 맞춰 봐요" },
-  { slug: "wordpath", name: "두 글자 길찾기", line: "김치에서 레몬까지, 한 글자씩 바꿔 몇 번 만에 갈 수 있을까요?" },
+  { slug: "wordpath", name: "두 글자 길찾기", game: true, line: "김치에서 레몬까지, 한 글자씩 바꿔 몇 번 만에 갈 수 있을까요?" },
   { slug: "dutchpay", name: "더치페이 정산", line: "1차·2차를 각자 다르게 냈어도, 넣기만 하면 누가 누구에게 얼마 보내면 되는지 바로 나와요" },
   { slug: "bycolor", name: "바이컬러", line: "반려동물·가족·여행 사진 한 장으로 컬러링 도안을 만들어요. 폰에서 칠하거나 A4로 뽑아요" },
   { slug: "fridge", name: "냉장고 유통기한", line: "사 둔 우유와 고기를 잊고 버리기 전에, 기한이 다가오면 알림으로 알려 줘요" },
-  { slug: "sudoku", name: "스도쿠", line: "하루 한 판 오늘의 퍼즐, 쉬움부터 전문가까지 해가 하나뿐인 스도쿠" },
-  { slug: "onecard", name: "원카드 한판", line: "공격이 쌓이고 마지막 한 장에 '원카드!'를 외치는 한 판. 동물 친구나 가족과 해요" },
-  { slug: "yutnori", name: "윷놀이 한판", line: "가족이 모이면 폰 하나를 돌려 가며 던지고, 혼자일 땐 컴퓨터와 한 판 해요" },
+  { slug: "lotto", name: "로또 용지 알림", line: "로또를 사 두고 결과 확인을 깜빡할 때, 용지 QR만 찍어 두면 추첨 뒤 알림으로 알려 줘요" },
+  { slug: "carsos", name: "차 비상 안내", line: "주차장에서 스마트키가 안 먹을 때, 내 차에 맞는 문 열기·시동 순서를 바로 보여 줘요" },
+  { slug: "parking", name: "주차 위치 기록", line: "마트·백화점 주차장에서 몇 층이었는지 헷갈릴 때, 층만 눌러 두면 돌아올 때 바로 찾아요" },
+  { slug: "unse", name: "신년운세", line: "생일만 넣으면 2027년 토정비결과 오늘의 운세를 일력처럼 넘겨 봐요" },
+  { slug: "habit", name: "습관 체크", line: "아침·낮·저녁 루틴을 표 한 장으로 체크하고 연속 기록을 달력 색으로 쌓아요" },
+  { slug: "movein", name: "입주·퇴거 기록", line: "이사 들어갈 때 방마다 찍어 두고, 나갈 때 같은 자리에서 찍어 나란히 비교해요" },
+  { slug: "pdftoolbox", name: "PDF 도구함", line: "서류 여러 장을 한 파일로, 메일에 들어갈 크기로. 폰에서 바로 끝나요" },
+  { slug: "tarot", name: "타로 카드", line: "하루 한 장 오늘의 카드, 세 장·연애·예 아니오 뽑기, 78장 카드 풀이까지" },
+  { slug: "sudoku", name: "스도쿠", game: true, line: "하루 한 판 오늘의 퍼즐, 쉬움부터 전문가까지 해가 하나뿐인 스도쿠" },
+  { slug: "onecard", name: "원카드 한판", game: true, line: "공격이 쌓이고 마지막 한 장에 '원카드!'를 외치는 한 판. 동물 친구나 가족과 해요" },
+  { slug: "yutnori", name: "윷놀이 한판", game: true, line: "가족이 모이면 폰 하나를 돌려 가며 던지고, 혼자일 땐 컴퓨터와 한 판 해요" },
+  { slug: "solitaire", name: "솔리테어", game: true, line: "큰 글자 카드로 편하게 하는 클론다이크. 하루 한 판, 힌트, 되돌리기까지" },
+  { slug: "chess", name: "체스 한판", game: true, line: "여섯 단계 컴퓨터와 두는 체스. 무르기와 훈수, 위험 표시도 돼요" },
+  { slug: "janggi", name: "장기 한판", game: true, line: "9급부터 1단까지 열 단계 컴퓨터와 두는 장기. 무르기와 훈수도 돼요" },
+  { slug: "nonogram", name: "노노그램", game: true, line: "숫자를 보고 칸을 칠하면 창문에 불이 켜지고 그림이 나와요" },
+  { slug: "flagquiz", name: "국기 퀴즈", game: true, line: "국기를 보고 나라를 맞히면 지구본이 한 나라씩 색칠돼요" },
+];
+
+/** 12-25 목록이 29개로 늘어 게임은 따로 묶는다(game: true). 개수는 둘을 합쳐 센다 */
+const LIFE_GROUPS = [
+  { id: "life-apps", title: "생활 앱", apps: LIFE_APPS.filter((app) => !("game" in app)) },
+  { id: "game-apps", title: "게임", apps: LIFE_APPS.filter((app) => "game" in app) },
 ];
 
 /** 12-03 대표님 "앱 추가되면 자동 반영" — 회사 소개의 '출시한 앱' 숫자는 /apps 목록(바이 시리즈 + 생활 앱)을 센다 */
@@ -1292,7 +1335,7 @@ function AppsPage() {
         <h2 className="re-section__h2">출시한 앱</h2>
         <div className="re-apps-filter" role="group" aria-label="쓰는 기기로 고르기">{APP_FILTERS.map((item) => <button type="button" key={item.key} aria-pressed={filter === item.key} onClick={() => pick(item.key)}>{item.label}<span>{APPS.filter((app) => inFilter(app, item.key)).length}</span></button>)}</div>
         <ul className="re-apps-index">{apps.map((app) => <li key={app.slug}><a href={`#app-${app.slug}`} aria-current={current === app.slug ? "true" : undefined} onClick={(event) => jump(event, app.slug)}><img src={app.icon} width="40" height="40" alt="" /><span><b>{app.name}</b><small>{app.line}</small></span></a></li>)}</ul>
-        <a className="re-apps-life-link" href="#life-apps" onClick={(event) => { event.preventDefault(); document.getElementById("life-apps")?.scrollIntoView({ behavior: smooth() }); }}>생활 앱<span>{LIFE_APPS.length}</span><ArrowRight /></a>
+        {LIFE_GROUPS.map((group) => <a className="re-apps-life-link" key={group.id} href={`#${group.id}`} onClick={(event) => { event.preventDefault(); document.getElementById(group.id)?.scrollIntoView({ behavior: smooth() }); }}>{group.title}<span>{group.apps.length}</span><ArrowRight /></a>)}
       </div>
       <div className="re-section__body"><div className="re-apps">
       {apps.map((app) => { const width = "photoWidth" in app ? app.photoWidth : 1536; return <article className="re-app" id={`app-${app.slug}`} key={app.slug}>
@@ -1307,18 +1350,17 @@ function AppsPage() {
         </div>
       </article>; })}
     </div></div></section>
-    <section className="re-section re-section--split re-life-section" id="life-apps" data-reveal>
+    {LIFE_GROUPS.map((group) => <section className="re-section re-section--split re-life-section" id={group.id} key={group.id} data-reveal>
       <div className="re-life-side">
-        <h2 className="re-section__h2">생활 앱</h2>
-        <p className="re-life-side__text">폰 하나로 쓰는 작은 앱입니다. 앱을 누르면 쓰는 법과 받는 곳이 나옵니다.</p>
+        <h2 className="re-section__h2">{group.title}</h2>
       </div>
       <div className="re-section__body"><ul className="re-life">
-        {LIFE_APPS.map((app) => <li key={app.slug}><a className="re-life__card" href={`/${app.slug}/`}>
+        {group.apps.map((app) => <li key={app.slug}><a className="re-life__card" href={`/${app.slug}/`}>
           <img src={`/${app.slug}/icon.png`} width="56" height="56" alt="" loading="lazy" decoding="async" />
           <span className="re-life__text"><b>{app.name}</b><small>{app.line}</small><em>자세히 보기<ArrowRight /></em></span>
         </a></li>)}
       </ul></div>
-    </section>
+    </section>)}
   </Contents></main>;
 }
 

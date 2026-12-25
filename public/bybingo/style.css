@@ -74,8 +74,8 @@ html { scrollbar-color: #D6C4AA var(--bg); }
 .scene > img {
   grid-area: photo; display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 1024 / 1335; justify-self: center;
   /* the photo's cream edges melt into the page */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 8%, #000 88%, transparent);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 8%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 3%, #000 96%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 3%, #000 96%, transparent);
   mask-composite: intersect;
 }
 .scene .copy { grid-area: copy; position: relative; z-index: 1; }
@@ -91,7 +91,9 @@ html { scrollbar-color: #D6C4AA var(--bg); }
 .s-hero .copy.top { grid-area: top; align-self: end; }
 .s-hero .copy.bottom { grid-area: bottom; align-self: start; margin-top: 36px; }
 .s-hero .h { font-size: clamp(40px, 5.4vw, 80px); }
-.s-hero .spec { margin: 16px 0 0; color: var(--dim); font-size: 14px; }
+.s-hero .spec { margin: 16px 0 0; color: var(--dim); font-size: 14px; text-wrap: balance; }
+p, li, summary { text-wrap: pretty; }
+.lead { text-wrap: balance; }
 
 /* the one motion: each scene's line rises in as it comes into view (visible by default without script) */
 .js .scene:not(.s-hero) .copy > * { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
@@ -156,7 +158,7 @@ footer.foot a { color: var(--dim); }
   .s-hero { grid-template-areas: "top" "photo" "bottom"; }
   .scene .copy, .scene.flip .copy { text-align: center; padding: 72px 20px 4px; }
   .s-hero .copy.top { padding-top: 56px; }
-  .s-hero .copy.bottom { margin-top: -8%; padding: 0 20px; }
+  .s-hero .copy.bottom { margin-top: 24px; padding: 0 20px; }
   .scene > img { max-width: 480px; margin: -2% auto 0; }
   .scene .copy .lead { color: var(--sub); }
   .s-hero .btns, .s-hero .spec { justify-content: center; text-align: center; }
