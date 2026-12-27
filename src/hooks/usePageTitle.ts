@@ -29,7 +29,7 @@ export function usePageTitle(title: string, description?: string, image?: string
     setMeta("property", "og:url", url);
     setMeta("name", "twitter:title", title);
     // 12-01: 공유 사진을 따로 정한 페이지(/apps)만 바꾸고, 나머지는 index.html 기본 사진으로 되돌린다
-    setMeta("property", "og:image", ORIGIN + (image || "/og-image.jpg?v=2"));
+    setMeta("property", "og:image", ORIGIN + (image || "/og-image.jpg?v=3"));
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
