@@ -791,7 +791,7 @@ const APPS = [
     desc: "폰의 다운로드 파일과 메신저로 받은 파일을 집 와이파이에서 윈도우 PC로 옮겨 둡니다. 밖에서도 집 PC 폴더를 열어 필요한 파일만 받고, 큰 영상은 링크로 보냅니다.",
     photo: "/bydrive/img/card-ko-1024.webp", photoSmall: "/bydrive/img/card-ko-512.webp", photoWidth: 1024,
     alt: "밤 책상 앞에서 손에 든 폰에 PC로 보내고 있다는 화면이 떠 있다",
-    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "집 와이파이 자동 보내기 · 밖에서 집 PC 열기 · 7일 동안 열리는 링크", "윈도우 11 · 안드로이드 11 이상"],
+    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "집 와이파이 자동 보내기 · 밖에서 집 PC 열기 · 7일 동안 열리는 링크", "윈도우 11 · 안드로이드 11 이상 · 모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bydesk", name: "바이데스크", href: "/bydesk/", icon: "/bydesk/icon.png",
@@ -799,7 +799,7 @@ const APPS = [
     desc: "안드로이드 폰에서 윈도우 PC 화면을 보면서 누르고, 한글로 씁니다. 같은 와이파이에서는 바로, 집 밖에서는 PC에서 켜 두면 연결합니다.",
     photo: "/bydesk/img/card-ko-1024.webp", photoSmall: "/bydesk/img/card-ko-512.webp", photoWidth: 1024,
     alt: "가로로 든 폰 화면에 윈도우 PC의 바탕화면과 메모 창이 보인다",
-    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "화면 보기 · 조작 · 한글 입력 · 집 밖에서도 연결", "윈도우 11 · 안드로이드 8 이상"],
+    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "화면 보기 · 조작 · 한글 입력 · 집 밖에서도 연결", "윈도우 11 · 안드로이드 8 이상 · 모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bykeyboard", name: "바이키보드", href: "/bykeyboard/", icon: "/bykeyboard/icon.png",
@@ -807,7 +807,7 @@ const APPS = [
     desc: "안드로이드 폰이나 태블릿을 윈도우 PC의 트랙패드와 자판으로 씁니다. 폰 자판으로 친 한글이 PC에 그대로 들어가고, 블루투스로 연결하면 PC에 아무것도 깔지 않습니다.",
     photo: "/bykeyboard/img/card-ko-1024.webp", photoSmall: "/bykeyboard/img/card-ko-512.webp", photoWidth: 1024,
     alt: "어두운 거실에서 한 손에 쥔 폰 화면을 다른 손 두 손가락으로 끄는 모습",
-    facts: ["안드로이드 폰이나 태블릿 앱 · 윈도우 PC 프로그램", "블루투스 · 와이파이 · USB 케이블 · 한글 입력 · 오른쪽 클릭 · 스크롤", "블루투스는 PC에 설치 없음 · 안드로이드 9 이상 · 윈도우 11"],
+    facts: ["안드로이드 폰이나 태블릿 앱 · 윈도우 PC 프로그램", "블루투스 · 와이파이 · USB 케이블 · 한글 입력 · 오른쪽 클릭 · 스크롤", "블루투스는 PC에 설치 없음 · 안드로이드 9 이상 · 윈도우 11 · 모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bycam", name: "바이캠", href: "/bycam/", icon: "/bycam/icon.png",
@@ -815,7 +815,7 @@ const APPS = [
     desc: "안드로이드 폰을 USB 케이블로 윈도우 PC에 꽂아 웹캠으로 씁니다. 회의나 수업 프로그램의 카메라 설정에서 ‘바이캠’을 고르면 폰 카메라가 켜지고, 와이파이가 꺼져 있어도 영상은 케이블로 PC에 갑니다.",
     photo: "/bycam/img/card-ko-1024.webp", photoSmall: "/bycam/img/card-ko-512.webp", photoWidth: 1024,
     alt: "노트북 옆 거치대에 세운 폰에 흰 USB 케이블을 꽂는 손",
-    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "USB 케이블 · 1080p · 같은 와이파이 필요 없음", "윈도우 11(22H2 이상) · 안드로이드 8 이상"],
+    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "USB 케이블 · 1080p · 같은 와이파이 필요 없음", "윈도우 11(22H2 이상) · 안드로이드 8 이상 · 모든 기능 무료 · 광고 없애기 한 번 결제"],
   },
   {
     slug: "bycare", name: "바이케어", href: "/bycare/", icon: "/bycare/icon.png",
@@ -847,7 +847,7 @@ const APPS = [
     desc: "화면이 깨지거나 터치가 안 되는 안드로이드 폰을 USB 케이블로 윈도우 PC에 꽂으면 폰 화면이 PC 창에 그대로 나옵니다. PC 마우스와 키보드로 폰을 쓰고, 사진과 영상은 단추 한 번에 PC 폴더로 복사합니다.",
     photo: "/bymirror/img/card-ko-1024.webp", photoSmall: "/bymirror/img/card-ko-512.webp", photoWidth: 1024,
     alt: "어두운 책상 위 노트북에 USB 케이블로 금 간 폰이 꽂혀 있고, 노트북의 바이미러 창에 폰 화면이 보인다",
-    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "USB 케이블 · PC 마우스와 키보드로 조작 · 사진과 영상은 PC 폴더로", "윈도우 10·11 · 미리 켜 둔 설정 없이 케이블만으로 연결"],
+    facts: ["안드로이드 폰 앱 · 윈도우 PC 프로그램", "USB 케이블 · PC 마우스와 키보드로 조작 · 사진과 영상은 PC 폴더로", "화면 보기·조작 무료 · 사진·영상 꺼내기 한 번 결제 · 윈도우 10·11 · 미리 켜 둔 설정 없이 케이블만으로 연결"],
   },
   {
     slug: "bydelay", name: "바이딜레이", href: "/bydelay/", icon: "/bydelay/icon.png",
