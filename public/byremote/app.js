@@ -1,12 +1,11 @@
-// Bytouch page behaviour (Bykeyboard's, from Byscreen): each scene's line rises in as it comes into view. Everything is readable without it.
+// 장면마다 글이 한 번 올라온다. 스크립트가 없거나 움직임 줄이기면 그냥 보인다.
 (() => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const scenes = document.querySelectorAll(".scene:not(.s-hero)");
-  if (scenes.length && !still && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js");
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -18% 0px" });
-    scenes.forEach((s) => io.observe(s));
-  }
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -18% 0px" });
+  document.querySelectorAll(".scene").forEach((s) => io.observe(s));
 })();
